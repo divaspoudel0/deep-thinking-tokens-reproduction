@@ -151,6 +151,8 @@ def run_experiment(config: ExperimentConfig, output_dir: str | Path) -> dict:
         (str(item["benchmark"]), int(item["problem_idx"])) for item in heatmaps
     }
     samples_done = len(done)
+    correct_done = sum(1 for record in existing if record["correct"])
+    token_done = sum(int(record["n_tokens"]) for record in existing)
     total_samples = len(problems) * config.n_samples
     with checkpoint_path.open("a", encoding="utf-8") as checkpoint:
         for problem_position, problem in enumerate(problems):
@@ -189,6 +191,8 @@ def run_experiment(config: ExperimentConfig, output_dir: str | Path) -> dict:
                         heatmap_path.write_text(
                             json.dumps(heatmaps), encoding="utf-8"
                         )
+                    correct_done += 1 if record["correct"] else 0
+                    token_done += int(record["n_tokens"])
                     emit_progress(
                         {
                             "phase": "metrics",
@@ -196,6 +200,7 @@ def run_experiment(config: ExperimentConfig, output_dir: str | Path) -> dict:
                             "of": total_samples,
                             "unit": "samples",
                             "m": {
+                                "accuracy": correct_done / samples_done,
                                 "correct": 1.0 if record["correct"] else 0.0,
                                 "n_tokens": float(record["n_tokens"]),
                             },
