@@ -72,6 +72,7 @@ def jsd_and_kl(
     return jsd, kl.clamp_min(0.0)
 
 
+@torch.no_grad()
 def compute_sequence_distances(
     model,
     prompt_ids: list[int],
