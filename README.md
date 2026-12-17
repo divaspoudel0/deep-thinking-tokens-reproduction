@@ -33,8 +33,11 @@ uses:
 - **Benchmarks:** AIME 2024 (30 problems, `HuggingFaceH4/aime_2024`) and
   AIME 2025 (30 problems, `MathArena/aime_2025`). HMMT 2025 and GPQA-Diamond
   are not covered.
-- **Samples:** 8 per problem (paper: 25 / 48), maximum 1536 new tokens
-  (paper traces reach tens of thousands of tokens on 120B models).
+- **Samples:** 8 per problem (paper: 25 / 48), maximum 4096 new tokens.
+  A 1536 cap was tried first and truncated every trace (R1-distill traces
+  on even the easiest AIME problem run roughly 3000 tokens), so the cap
+  was raised before any usable run; the truncated fraction is still
+  reported per benchmark.
 - **Logit lens:** the paper’s Eq. (1) applies the unembedding directly
   (`jsd_raw`). Because released checkpoints normally apply the final RMSNorm
   before the LM head, a final-norm variant (`jsd_norm`) is recorded alongside;
