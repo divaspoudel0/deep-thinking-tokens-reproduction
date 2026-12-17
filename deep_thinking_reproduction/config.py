@@ -29,6 +29,7 @@ class ExperimentConfig:
     prefix_length: int
     metric_chunk_tokens: int
     dtype: str = "bfloat16"
+    top_k: int = 0
 
     @classmethod
     def from_dict(cls, raw: dict) -> ExperimentConfig:
@@ -56,6 +57,7 @@ class ExperimentConfig:
             prefix_length=int(raw["prefix_length"]),
             metric_chunk_tokens=int(raw["metric_chunk_tokens"]),
             dtype=str(raw.get("dtype", "bfloat16")),
+            top_k=int(raw.get("top_k", 0)),
         )
 
     @classmethod

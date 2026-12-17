@@ -86,17 +86,22 @@ class ProblemGenerator:
                 [prompt_ids] * count, dtype=torch.long, device=self.device
             )
             attention_mask = torch.ones_like(input_ids)
+            generate_kwargs = {
+                "max_new_tokens": self.config.max_new_tokens,
+                "do_sample": True,
+                "temperature": self.config.temperature,
+                "top_p": self.config.top_p,
+                "num_return_sequences": 1,
+                "pad_token_id": self.tokenizer.pad_token_id,
+                "eos_token_id": sorted(self.stops),
+            }
+            if self.config.top_k > 0:
+                generate_kwargs["top_k"] = self.config.top_k
             with torch.no_grad():
                 generated = self.model.generate(
                     input_ids=input_ids,
                     attention_mask=attention_mask,
-                    max_new_tokens=self.config.max_new_tokens,
-                    do_sample=True,
-                    temperature=self.config.temperature,
-                    top_p=self.config.top_p,
-                    num_return_sequences=1,
-                    pad_token_id=self.tokenizer.pad_token_id,
-                    eos_token_id=sorted(self.stops),
+                    **generate_kwargs,
                 )
             prompt_width = input_ids.shape[1]
             for row in generated:
