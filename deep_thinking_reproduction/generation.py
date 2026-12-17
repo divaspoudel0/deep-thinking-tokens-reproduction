@@ -65,6 +65,10 @@ class ProblemGenerator:
             encoded = self.tokenizer.apply_chat_template(
                 messages, add_generation_prompt=True, tokenize=True
             )
+            if hasattr(encoded, "keys") and "input_ids" in encoded:
+                encoded = encoded["input_ids"]
+            if encoded and isinstance(encoded[0], (list, tuple)):
+                encoded = encoded[0]
             return [int(value) for value in encoded]
         encoded = self.tokenizer(prompt_text, add_special_tokens=True)
         return [int(value) for value in encoded["input_ids"]]
