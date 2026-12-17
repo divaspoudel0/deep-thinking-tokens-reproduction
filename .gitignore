@@ -1,5 +1,11 @@
 __pycache__/
 *.py[cod]
 .venv/
-results/
+results/*
+!results/baseline/
+!results/baseline/*
+!results/qwen/
+!results/qwen/*
+!results/scale16/
+!results/scale16/*
 *.egg-info/

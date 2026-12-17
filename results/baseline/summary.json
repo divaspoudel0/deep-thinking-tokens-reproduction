@@ -1,0 +1,836 @@
+{
+  "config": {
+    "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "benchmarks": [
+      {
+        "name": "AIME2024",
+        "dataset_id": "HuggingFaceH4/aime_2024",
+        "problem_field": "problem",
+        "answer_field": "answer"
+      },
+      {
+        "name": "AIME2025",
+        "dataset_id": "MathArena/aime_2025",
+        "problem_field": "problem",
+        "answer_field": "answer"
+      }
+    ],
+    "n_problems": 30,
+    "n_samples": 8,
+    "max_new_tokens": 4096,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "seed": 17,
+    "batch_size": 8,
+    "gammas": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "rhos": [
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "prefix_length": 50,
+    "metric_chunk_tokens": 256,
+    "dtype": "bfloat16"
+  },
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "device": "cuda",
+  "n_records": 480,
+  "benchmarks": {
+    "AIME2024": {
+      "n_samples": 240,
+      "accuracy": 0.21666666666666667,
+      "mean_n_tokens": 3952.675,
+      "truncated_fraction": 0.8291666666666667,
+      "scorers": {
+        "token_count": {
+          "binned_r": -0.9937579398749284,
+          "pointwise_r": -0.6642368086777681,
+          "mean": 3952.675
+        },
+        "reverse_token_count": {
+          "binned_r": 0.9954656518012227,
+          "pointwise_r": 0.6642368086777681,
+          "mean": -3952.675
+        },
+        "log_probability": {
+          "binned_r": -0.28347134049108846,
+          "pointwise_r": -0.07239405035943403,
+          "mean": -3.6840062667372733
+        },
+        "negative_perplexity": {
+          "binned_r": -0.1918279244354218,
+          "pointwise_r": -0.11273417648635604,
+          "mean": -117.88203111740714
+        },
+        "negative_entropy": {
+          "binned_r": 0.8280373445701801,
+          "pointwise_r": 0.08935810031698325,
+          "mean": -1.2317935473663344
+        },
+        "self_certainty": {
+          "binned_r": 0.9220889310515203,
+          "pointwise_r": 0.14271715617116665,
+          "mean": 20.679518824649662
+        },
+        "dtr_jsd_raw": {
+          "binned_r": -0.6558839061420816,
+          "pointwise_r": -0.05657686214540019,
+          "mean": 0.9987064470029673
+        },
+        "dtr_jsd_norm": {
+          "binned_r": 0.8535310034270618,
+          "pointwise_r": 0.30960537436074476,
+          "mean": 0.5956299671406149
+        },
+        "dtr_kl_raw": {
+          "binned_r": -0.266756410468195,
+          "pointwise_r": -0.02885923830891133,
+          "mean": 0.9994450901696349
+        },
+        "dtr_kl_norm": {
+          "binned_r": 0.8718651492229803,
+          "pointwise_r": 0.15281085696830654,
+          "mean": 0.8171866374819944
+        },
+        "dtr_cos": {
+          "binned_r": -0.9513569201670331,
+          "pointwise_r": -0.4773168016557806,
+          "mean": 0.9992694835073188
+        }
+      }
+    },
+    "AIME2025": {
+      "n_samples": 240,
+      "accuracy": 0.19166666666666668,
+      "mean_n_tokens": 3952.0958333333333,
+      "truncated_fraction": 0.8458333333333333,
+      "scorers": {
+        "token_count": {
+          "binned_r": -0.9973406565808506,
+          "pointwise_r": -0.7368892277850282,
+          "mean": 3952.0958333333333
+        },
+        "reverse_token_count": {
+          "binned_r": 0.983468684190473,
+          "pointwise_r": 0.7368892277850282,
+          "mean": -3952.0958333333333
+        },
+        "log_probability": {
+          "binned_r": 0.9562989009590357,
+          "pointwise_r": 0.2875714735237033,
+          "mean": -3.7574644426703987
+        },
+        "negative_perplexity": {
+          "binned_r": 0.6989182976501797,
+          "pointwise_r": 0.14442421191074287,
+          "mean": -99.0546647386332
+        },
+        "negative_entropy": {
+          "binned_r": 0.9224812454577026,
+          "pointwise_r": 0.4178527059608595,
+          "mean": -1.2917303389138268
+        },
+        "self_certainty": {
+          "binned_r": 0.9400166735496854,
+          "pointwise_r": 0.4393927761564319,
+          "mean": 20.651364582057802
+        },
+        "dtr_jsd_raw": {
+          "binned_r": 0.6776440078274323,
+          "pointwise_r": 0.18788245247609867,
+          "mean": 0.9988640905668354
+        },
+        "dtr_jsd_norm": {
+          "binned_r": 0.3725108885450618,
+          "pointwise_r": 0.10423554789326468,
+          "mean": 0.6002429166104427
+        },
+        "dtr_kl_raw": {
+          "binned_r": 0.19830862857582773,
+          "pointwise_r": 0.10225288031203858,
+          "mean": 0.9995549913473292
+        },
+        "dtr_kl_norm": {
+          "binned_r": -0.9356887658066761,
+          "pointwise_r": -0.22702797761696447,
+          "mean": 0.826546687279436
+        },
+        "dtr_cos": {
+          "binned_r": -0.9837030853422519,
+          "pointwise_r": -0.5685897879371237,
+          "mean": 0.9992633095926795
+        }
+      }
+    }
+  },
+  "hyperparameter_sweep": {
+    "AIME2024": {
+      "jsd_raw": {
+        "gamma_sweep_rho_085": {
+          "0.25": {
+            "binned_r": -0.39027217032213507,
+            "pointwise_r": 0.01945018330266849,
+            "dtr_range": 0.006591796875,
+            "dtr_mean": 0.9989949393150905
+          },
+          "0.5": {
+            "binned_r": -0.6558839061420816,
+            "pointwise_r": -0.05657686214540019,
+            "dtr_range": 0.009033203125,
+            "dtr_mean": 0.9987064470029673
+          },
+          "0.75": {
+            "binned_r": null,
+            "pointwise_r": null,
+            "dtr_range": 0.0,
+            "dtr_mean": 0.0
+          }
+        },
+        "rho_sweep_gamma_05": {
+          "0.8": {
+            "binned_r": -0.6828340391063413,
+            "pointwise_r": -0.04165536376612032,
+            "dtr_range": 0.00830078125,
+            "dtr_mean": 0.9992255952474326
+          },
+          "0.85": {
+            "binned_r": -0.6558839061420816,
+            "pointwise_r": -0.05657686214540019,
+            "dtr_range": 0.009033203125,
+            "dtr_mean": 0.9987064470029673
+          },
+          "0.9": {
+            "binned_r": -0.6617532238802283,
+            "pointwise_r": -0.07340591899425272,
+            "dtr_range": 0.009033203125,
+            "dtr_mean": 0.9982504807785585
+          },
+          "0.95": {
+            "binned_r": -0.5449064359342359,
+            "pointwise_r": -0.08266363906871398,
+            "dtr_range": 0.009033203125,
+            "dtr_mean": 0.9977867755947585
+          }
+        }
+      },
+      "jsd_norm": {
+        "gamma_sweep_rho_085": {
+          "0.25": {
+            "binned_r": 0.8698305555962275,
+            "pointwise_r": 0.2335214332453777,
+            "dtr_range": 0.318359375,
+            "dtr_mean": 0.732463254256418
+          },
+          "0.5": {
+            "binned_r": 0.8535310034270618,
+            "pointwise_r": 0.30960537436074476,
+            "dtr_range": 0.43798828125,
+            "dtr_mean": 0.5956299671406149
+          },
+          "0.75": {
+            "binned_r": null,
+            "pointwise_r": null,
+            "dtr_range": 0.0,
+            "dtr_mean": 0.0
+          }
+        },
+        "rho_sweep_gamma_05": {
+          "0.8": {
+            "binned_r": 0.8804178910928508,
+            "pointwise_r": 0.29355397505485126,
+            "dtr_range": 0.379150390625,
+            "dtr_mean": 0.7095683303147245
+          },
+          "0.85": {
+            "binned_r": 0.8535310034270618,
+            "pointwise_r": 0.30960537436074476,
+            "dtr_range": 0.43798828125,
+            "dtr_mean": 0.5956299671406149
+          },
+          "0.9": {
+            "binned_r": 0.9163012723116033,
+            "pointwise_r": 0.24328196345619152,
+            "dtr_range": 0.426025390625,
+            "dtr_mean": 0.4270568716828124
+          },
+          "0.95": {
+            "binned_r": 0.8636534660718485,
+            "pointwise_r": 0.05010915117295925,
+            "dtr_range": 0.3343032760840331,
+            "dtr_mean": 0.3194098098210955
+          }
+        }
+      }
+    },
+    "AIME2025": {
+      "jsd_raw": {
+        "gamma_sweep_rho_085": {
+          "0.25": {
+            "binned_r": 0.3969797303039726,
+            "pointwise_r": 0.1773454557558693,
+            "dtr_range": 0.003173828125,
+            "dtr_mean": 0.9991274739307079
+          },
+          "0.5": {
+            "binned_r": 0.6776440078274323,
+            "pointwise_r": 0.18788245247609867,
+            "dtr_range": 0.00390625,
+            "dtr_mean": 0.9988640905668354
+          },
+          "0.75": {
+            "binned_r": null,
+            "pointwise_r": null,
+            "dtr_range": 0.0,
+            "dtr_mean": 0.0
+          }
+        },
+        "rho_sweep_gamma_05": {
+          "0.8": {
+            "binned_r": 0.8745959597092593,
+            "pointwise_r": 0.2815509950063838,
+            "dtr_range": 0.0029296875,
+            "dtr_mean": 0.9994159995352665
+          },
+          "0.85": {
+            "binned_r": 0.6776440078274323,
+            "pointwise_r": 0.18788245247609867,
+            "dtr_range": 0.00390625,
+            "dtr_mean": 0.9988640905668354
+          },
+          "0.9": {
+            "binned_r": -0.1873248374054783,
+            "pointwise_r": -3.503142109763894e-05,
+            "dtr_range": 0.0048828125,
+            "dtr_mean": 0.9983476290002383
+          },
+          "0.95": {
+            "binned_r": -0.09632502482047627,
+            "pointwise_r": -0.04271323867886948,
+            "dtr_range": 0.007568359375,
+            "dtr_mean": 0.9980226191149839
+          }
+        }
+      },
+      "jsd_norm": {
+        "gamma_sweep_rho_085": {
+          "0.25": {
+            "binned_r": -0.5422250063344923,
+            "pointwise_r": -0.06089437062141399,
+            "dtr_range": 0.27978515625,
+            "dtr_mean": 0.7407092341030627
+          },
+          "0.5": {
+            "binned_r": 0.3725108885450618,
+            "pointwise_r": 0.10423554789326468,
+            "dtr_range": 0.381103515625,
+            "dtr_mean": 0.6002429166104427
+          },
+          "0.75": {
+            "binned_r": null,
+            "pointwise_r": null,
+            "dtr_range": 0.0,
+            "dtr_mean": 0.0
+          }
+        },
+        "rho_sweep_gamma_05": {
+          "0.8": {
+            "binned_r": 0.08429664789420224,
+            "pointwise_r": 0.032405426515534616,
+            "dtr_range": 0.287841796875,
+            "dtr_mean": 0.7143725228033027
+          },
+          "0.85": {
+            "binned_r": 0.3725108885450618,
+            "pointwise_r": 0.10423554789326468,
+            "dtr_range": 0.381103515625,
+            "dtr_mean": 0.6002429166104427
+          },
+          "0.9": {
+            "binned_r": 0.11781321800107326,
+            "pointwise_r": 0.033878156423532514,
+            "dtr_range": 0.322509765625,
+            "dtr_mean": 0.434266727535992
+          },
+          "0.95": {
+            "binned_r": -0.91843236052751,
+            "pointwise_r": -0.1872454788309249,
+            "dtr_range": 0.348876953125,
+            "dtr_mean": 0.32417211156855263
+          }
+        }
+      }
+    }
+  },
+  "think_at_n": {
+    "eta": 0.5,
+    "n_samples_per_problem": 8,
+    "per_benchmark": {
+      "AIME2024": {
+        "n_problems": 30,
+        "accuracy": {
+          "cons": 0.4,
+          "mean_accuracy": 0.21666666666666667,
+          "long": 0.3333333333333333,
+          "short": 0.4,
+          "self_certainty": 0.36666666666666664,
+          "think_jsd_raw": 0.4,
+          "think_jsd_norm": 0.36666666666666664
+        },
+        "cost_k_tokens": {
+          "cons_paper": 31.6214,
+          "short_paper": 31.335366666666673,
+          "short_corrected": 31.335366666666673,
+          "think_jsd_raw_paper": 15.9821,
+          "think_jsd_raw_corrected": 16.1821,
+          "self_certainty_paper": 15.8253,
+          "self_certainty_corrected": 16.025299999999998
+        }
+      },
+      "AIME2025": {
+        "n_problems": 30,
+        "accuracy": {
+          "cons": 0.23333333333333334,
+          "mean_accuracy": 0.19166666666666668,
+          "long": 0.23333333333333334,
+          "short": 0.23333333333333334,
+          "self_certainty": 0.23333333333333334,
+          "think_jsd_raw": 0.23333333333333334,
+          "think_jsd_norm": 0.23333333333333334
+        },
+        "cost_k_tokens": {
+          "cons_paper": 31.616766666666674,
+          "short_paper": 31.370200000000008,
+          "short_corrected": 31.370200000000008,
+          "think_jsd_raw_paper": 16.076166666666666,
+          "think_jsd_raw_corrected": 16.276166666666665,
+          "self_certainty_paper": 16.113133333333334,
+          "self_certainty_corrected": 16.31313333333333
+        }
+      }
+    },
+    "overall_accuracy": {
+      "cons": 0.31666666666666665,
+      "mean_accuracy": 0.20416666666666666,
+      "long": 0.2833333333333333,
+      "short": 0.31666666666666665,
+      "self_certainty": 0.3,
+      "think_jsd_raw": 0.31666666666666665,
+      "think_jsd_norm": 0.3
+    },
+    "overall_cost_k_tokens": {
+      "cons_paper": 31.619083333333332,
+      "short_paper": 31.35278333333333,
+      "short_corrected": 31.35278333333333,
+      "think_jsd_raw_paper": 16.02913333333333,
+      "think_jsd_raw_corrected": 16.22913333333333,
+      "self_certainty_paper": 15.969216666666664,
+      "self_certainty_corrected": 16.169216666666664
+    }
+  },
+  "think_at_n_sweeps": {
+    "eta_0.25": {
+      "eta": 0.25,
+      "n_samples_per_problem": 8,
+      "per_benchmark": {
+        "AIME2024": {
+          "n_problems": 30,
+          "accuracy": {
+            "cons": 0.4,
+            "mean_accuracy": 0.21666666666666667,
+            "long": 0.26666666666666666,
+            "short": 0.3333333333333333,
+            "self_certainty": 0.3,
+            "think_jsd_raw": 0.3,
+            "think_jsd_norm": 0.26666666666666666
+          },
+          "cost_k_tokens": {
+            "cons_paper": 31.6214,
+            "short_paper": 15.24986666666667,
+            "short_corrected": 30.656133333333333,
+            "think_jsd_raw_paper": 8.0379,
+            "think_jsd_raw_corrected": 8.337900000000001,
+            "self_certainty_paper": 7.954,
+            "self_certainty_corrected": 8.254000000000001
+          }
+        },
+        "AIME2025": {
+          "n_problems": 30,
+          "accuracy": {
+            "cons": 0.23333333333333334,
+            "mean_accuracy": 0.19166666666666668,
+            "long": 0.23333333333333334,
+            "short": 0.23333333333333334,
+            "self_certainty": 0.23333333333333334,
+            "think_jsd_raw": 0.23333333333333334,
+            "think_jsd_norm": 0.2
+          },
+          "cost_k_tokens": {
+            "cons_paper": 31.616766666666674,
+            "short_paper": 15.204800000000004,
+            "short_corrected": 30.46426666666667,
+            "think_jsd_raw_paper": 8.022233333333332,
+            "think_jsd_raw_corrected": 8.322233333333337,
+            "self_certainty_paper": 8.059033333333334,
+            "self_certainty_corrected": 8.359033333333336
+          }
+        }
+      },
+      "overall_accuracy": {
+        "cons": 0.31666666666666665,
+        "mean_accuracy": 0.20416666666666666,
+        "long": 0.25,
+        "short": 0.2833333333333333,
+        "self_certainty": 0.26666666666666666,
+        "think_jsd_raw": 0.26666666666666666,
+        "think_jsd_norm": 0.23333333333333334
+      },
+      "overall_cost_k_tokens": {
+        "cons_paper": 31.619083333333332,
+        "short_paper": 15.227333333333332,
+        "short_corrected": 30.560200000000002,
+        "think_jsd_raw_paper": 8.030066666666666,
+        "think_jsd_raw_corrected": 8.330066666666665,
+        "self_certainty_paper": 8.006516666666666,
+        "self_certainty_corrected": 8.306516666666665
+      }
+    },
+    "eta_0.5": {
+      "eta": 0.5,
+      "n_samples_per_problem": 8,
+      "per_benchmark": {
+        "AIME2024": {
+          "n_problems": 30,
+          "accuracy": {
+            "cons": 0.4,
+            "mean_accuracy": 0.21666666666666667,
+            "long": 0.3333333333333333,
+            "short": 0.4,
+            "self_certainty": 0.36666666666666664,
+            "think_jsd_raw": 0.4,
+            "think_jsd_norm": 0.36666666666666664
+          },
+          "cost_k_tokens": {
+            "cons_paper": 31.6214,
+            "short_paper": 31.335366666666673,
+            "short_corrected": 31.335366666666673,
+            "think_jsd_raw_paper": 15.9821,
+            "think_jsd_raw_corrected": 16.1821,
+            "self_certainty_paper": 15.8253,
+            "self_certainty_corrected": 16.025299999999998
+          }
+        },
+        "AIME2025": {
+          "n_problems": 30,
+          "accuracy": {
+            "cons": 0.23333333333333334,
+            "mean_accuracy": 0.19166666666666668,
+            "long": 0.23333333333333334,
+            "short": 0.23333333333333334,
+            "self_certainty": 0.23333333333333334,
+            "think_jsd_raw": 0.23333333333333334,
+            "think_jsd_norm": 0.23333333333333334
+          },
+          "cost_k_tokens": {
+            "cons_paper": 31.616766666666674,
+            "short_paper": 31.370200000000008,
+            "short_corrected": 31.370200000000008,
+            "think_jsd_raw_paper": 16.076166666666666,
+            "think_jsd_raw_corrected": 16.276166666666665,
+            "self_certainty_paper": 16.113133333333334,
+            "self_certainty_corrected": 16.31313333333333
+          }
+        }
+      },
+      "overall_accuracy": {
+        "cons": 0.31666666666666665,
+        "mean_accuracy": 0.20416666666666666,
+        "long": 0.2833333333333333,
+        "short": 0.31666666666666665,
+        "self_certainty": 0.3,
+        "think_jsd_raw": 0.31666666666666665,
+        "think_jsd_norm": 0.3
+      },
+      "overall_cost_k_tokens": {
+        "cons_paper": 31.619083333333332,
+        "short_paper": 31.35278333333333,
+        "short_corrected": 31.35278333333333,
+        "think_jsd_raw_paper": 16.02913333333333,
+        "think_jsd_raw_corrected": 16.22913333333333,
+        "self_certainty_paper": 15.969216666666664,
+        "self_certainty_corrected": 16.169216666666664
+      }
+    },
+    "eta_0.75": {
+      "eta": 0.75,
+      "n_samples_per_problem": 8,
+      "per_benchmark": {
+        "AIME2024": {
+          "n_problems": 30,
+          "accuracy": {
+            "cons": 0.4,
+            "mean_accuracy": 0.21666666666666667,
+            "long": 0.36666666666666664,
+            "short": 0.4,
+            "self_certainty": 0.36666666666666664,
+            "think_jsd_raw": 0.4,
+            "think_jsd_norm": 0.36666666666666664
+          },
+          "cost_k_tokens": {
+            "cons_paper": 31.6214,
+            "short_paper": 47.60656666666668,
+            "short_corrected": 31.51483333333334,
+            "think_jsd_raw_paper": 23.996299999999994,
+            "think_jsd_raw_corrected": 24.0963,
+            "self_certainty_paper": 23.9455,
+            "self_certainty_corrected": 24.045499999999997
+          }
+        },
+        "AIME2025": {
+          "n_problems": 30,
+          "accuracy": {
+            "cons": 0.23333333333333334,
+            "mean_accuracy": 0.19166666666666668,
+            "long": 0.23333333333333334,
+            "short": 0.23333333333333334,
+            "self_certainty": 0.23333333333333334,
+            "think_jsd_raw": 0.23333333333333334,
+            "think_jsd_norm": 0.23333333333333334
+          },
+          "cost_k_tokens": {
+            "cons_paper": 31.616766666666674,
+            "short_paper": 47.65706666666668,
+            "short_corrected": 31.557866666666673,
+            "think_jsd_raw_paper": 24.05726666666666,
+            "think_jsd_raw_corrected": 24.157266666666665,
+            "self_certainty_paper": 24.05423333333333,
+            "self_certainty_corrected": 24.15423333333333
+          }
+        }
+      },
+      "overall_accuracy": {
+        "cons": 0.31666666666666665,
+        "mean_accuracy": 0.20416666666666666,
+        "long": 0.3,
+        "short": 0.31666666666666665,
+        "self_certainty": 0.3,
+        "think_jsd_raw": 0.31666666666666665,
+        "think_jsd_norm": 0.3
+      },
+      "overall_cost_k_tokens": {
+        "cons_paper": 31.619083333333332,
+        "short_paper": 47.631816666666666,
+        "short_corrected": 31.536350000000002,
+        "think_jsd_raw_paper": 24.026783333333334,
+        "think_jsd_raw_corrected": 24.12678333333334,
+        "self_certainty_paper": 23.999866666666666,
+        "self_certainty_corrected": 24.09986666666667
+      }
+    },
+    "n_sweep": {
+      "n_2": {
+        "eta": 0.5,
+        "n_samples_per_problem": 2,
+        "per_benchmark": {
+          "AIME2024": {
+            "n_problems": 30,
+            "accuracy": {
+              "cons": 0.26666666666666666,
+              "mean_accuracy": 0.21666666666666667,
+              "long": 0.23333333333333334,
+              "short": 0.26666666666666666,
+              "self_certainty": 0.26666666666666666,
+              "think_jsd_raw": 0.23333333333333334,
+              "think_jsd_norm": 0.2
+            },
+            "cost_k_tokens": {
+              "cons_paper": 7.986633333333335,
+              "short_paper": 7.854866666666668,
+              "short_corrected": 7.854866666666668,
+              "think_jsd_raw_paper": 4.045866666666666,
+              "think_jsd_raw_corrected": 4.095866666666667,
+              "self_certainty_paper": 4.024033333333333,
+              "self_certainty_corrected": 4.0740333333333325
+            }
+          },
+          "AIME2025": {
+            "n_problems": 30,
+            "accuracy": {
+              "cons": 0.23333333333333334,
+              "mean_accuracy": 0.2,
+              "long": 0.2,
+              "short": 0.23333333333333334,
+              "self_certainty": 0.23333333333333334,
+              "think_jsd_raw": 0.2,
+              "think_jsd_norm": 0.23333333333333334
+            },
+            "cost_k_tokens": {
+              "cons_paper": 7.8929333333333345,
+              "short_paper": 7.761200000000002,
+              "short_corrected": 7.761200000000002,
+              "think_jsd_raw_paper": 4.053833333333333,
+              "think_jsd_raw_corrected": 4.103833333333332,
+              "self_certainty_paper": 4.0327,
+              "self_certainty_corrected": 4.082699999999999
+            }
+          }
+        },
+        "overall_accuracy": {
+          "cons": 0.25,
+          "mean_accuracy": 0.20833333333333334,
+          "long": 0.21666666666666667,
+          "short": 0.25,
+          "self_certainty": 0.25,
+          "think_jsd_raw": 0.21666666666666667,
+          "think_jsd_norm": 0.21666666666666667
+        },
+        "overall_cost_k_tokens": {
+          "cons_paper": 7.9397833333333345,
+          "short_paper": 7.808033333333333,
+          "short_corrected": 7.808033333333333,
+          "think_jsd_raw_paper": 4.04985,
+          "think_jsd_raw_corrected": 4.099849999999999,
+          "self_certainty_paper": 4.028366666666667,
+          "self_certainty_corrected": 4.078366666666666
+        }
+      },
+      "n_4": {
+        "eta": 0.5,
+        "n_samples_per_problem": 4,
+        "per_benchmark": {
+          "AIME2024": {
+            "n_problems": 30,
+            "accuracy": {
+              "cons": 0.4,
+              "mean_accuracy": 0.23333333333333334,
+              "long": 0.26666666666666666,
+              "short": 0.3,
+              "self_certainty": 0.3,
+              "think_jsd_raw": 0.26666666666666666,
+              "think_jsd_norm": 0.3
+            },
+            "cost_k_tokens": {
+              "cons_paper": 15.777300000000002,
+              "short_paper": 15.577000000000002,
+              "short_corrected": 15.577000000000002,
+              "think_jsd_raw_paper": 8.0379,
+              "think_jsd_raw_corrected": 8.137899999999998,
+              "self_certainty_paper": 7.890866666666668,
+              "self_certainty_corrected": 7.9908666666666655
+            }
+          },
+          "AIME2025": {
+            "n_problems": 30,
+            "accuracy": {
+              "cons": 0.23333333333333334,
+              "mean_accuracy": 0.20833333333333334,
+              "long": 0.23333333333333334,
+              "short": 0.23333333333333334,
+              "self_certainty": 0.23333333333333334,
+              "think_jsd_raw": 0.23333333333333334,
+              "think_jsd_norm": 0.23333333333333334
+            },
+            "cost_k_tokens": {
+              "cons_paper": 15.846866666666669,
+              "short_paper": 15.783100000000001,
+              "short_corrected": 15.783100000000001,
+              "think_jsd_raw_paper": 8.022233333333332,
+              "think_jsd_raw_corrected": 8.122233333333332,
+              "self_certainty_paper": 8.063533333333334,
+              "self_certainty_corrected": 8.163533333333332
+            }
+          }
+        },
+        "overall_accuracy": {
+          "cons": 0.31666666666666665,
+          "mean_accuracy": 0.22083333333333333,
+          "long": 0.25,
+          "short": 0.26666666666666666,
+          "self_certainty": 0.26666666666666666,
+          "think_jsd_raw": 0.25,
+          "think_jsd_norm": 0.26666666666666666
+        },
+        "overall_cost_k_tokens": {
+          "cons_paper": 15.812083333333334,
+          "short_paper": 15.680050000000001,
+          "short_corrected": 15.680050000000001,
+          "think_jsd_raw_paper": 8.030066666666666,
+          "think_jsd_raw_corrected": 8.130066666666666,
+          "self_certainty_paper": 7.977199999999999,
+          "self_certainty_corrected": 8.0772
+        }
+      },
+      "n_8": {
+        "eta": 0.5,
+        "n_samples_per_problem": 8,
+        "per_benchmark": {
+          "AIME2024": {
+            "n_problems": 30,
+            "accuracy": {
+              "cons": 0.4,
+              "mean_accuracy": 0.21666666666666667,
+              "long": 0.3333333333333333,
+              "short": 0.4,
+              "self_certainty": 0.36666666666666664,
+              "think_jsd_raw": 0.4,
+              "think_jsd_norm": 0.36666666666666664
+            },
+            "cost_k_tokens": {
+              "cons_paper": 31.6214,
+              "short_paper": 31.335366666666673,
+              "short_corrected": 31.335366666666673,
+              "think_jsd_raw_paper": 15.9821,
+              "think_jsd_raw_corrected": 16.1821,
+              "self_certainty_paper": 15.8253,
+              "self_certainty_corrected": 16.025299999999998
+            }
+          },
+          "AIME2025": {
+            "n_problems": 30,
+            "accuracy": {
+              "cons": 0.23333333333333334,
+              "mean_accuracy": 0.19166666666666668,
+              "long": 0.23333333333333334,
+              "short": 0.23333333333333334,
+              "self_certainty": 0.23333333333333334,
+              "think_jsd_raw": 0.23333333333333334,
+              "think_jsd_norm": 0.23333333333333334
+            },
+            "cost_k_tokens": {
+              "cons_paper": 31.616766666666674,
+              "short_paper": 31.370200000000008,
+              "short_corrected": 31.370200000000008,
+              "think_jsd_raw_paper": 16.076166666666666,
+              "think_jsd_raw_corrected": 16.276166666666665,
+              "self_certainty_paper": 16.113133333333334,
+              "self_certainty_corrected": 16.31313333333333
+            }
+          }
+        },
+        "overall_accuracy": {
+          "cons": 0.31666666666666665,
+          "mean_accuracy": 0.20416666666666666,
+          "long": 0.2833333333333333,
+          "short": 0.31666666666666665,
+          "self_certainty": 0.3,
+          "think_jsd_raw": 0.31666666666666665,
+          "think_jsd_norm": 0.3
+        },
+        "overall_cost_k_tokens": {
+          "cons_paper": 31.619083333333332,
+          "short_paper": 31.35278333333333,
+          "short_corrected": 31.35278333333333,
+          "think_jsd_raw_paper": 16.02913333333333,
+          "think_jsd_raw_corrected": 16.22913333333333,
+          "self_certainty_paper": 15.969216666666664,
+          "self_certainty_corrected": 16.169216666666664
+        }
+      }
+    }
+  },
+  "total_runtime_sec": 2027.061935186386
+}
