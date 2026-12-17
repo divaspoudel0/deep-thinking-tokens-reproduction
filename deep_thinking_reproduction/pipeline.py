@@ -163,11 +163,14 @@ def run_experiment(config: ExperimentConfig, output_dir: str | Path) -> dict:
             ]
             if needed:
                 generated = generator.generate_for_problem(
-                    problem, problem_position
+                    problem,
+                    problem_position,
+                    start_index=needed[0],
+                    count=len(needed),
                 )
                 prompt_ids = generator.prompt_ids(problem)
-                for sample_idx in needed:
-                    sample = generated[sample_idx]
+                for offset, sample_idx in enumerate(needed):
+                    sample = generated[offset]
                     started = time.time()
                     record, heatmap = build_sample_record(
                         problem,

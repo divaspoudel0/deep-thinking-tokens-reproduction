@@ -74,12 +74,18 @@ class ProblemGenerator:
         return [int(value) for value in encoded["input_ids"]]
 
     def generate_for_problem(
-        self, problem: Problem, global_problem_index: int
+        self,
+        problem: Problem,
+        global_problem_index: int,
+        start_index: int = 0,
+        count: int | None = None,
     ) -> list[GeneratedSample]:
         prompt_ids = self.prompt_ids(problem)
-        torch.manual_seed(self.config.seed + global_problem_index)
+        torch.manual_seed(
+            self.config.seed + global_problem_index * 1000 + start_index
+        )
         samples: list[GeneratedSample] = []
-        remaining = self.config.n_samples
+        remaining = self.config.n_samples if count is None else count
         while remaining > 0:
             count = min(self.config.batch_size, remaining)
             input_ids = torch.tensor(
