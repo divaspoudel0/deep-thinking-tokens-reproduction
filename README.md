@@ -41,7 +41,9 @@ uses:
 - **Logit lens:** the paper’s Eq. (1) applies the unembedding directly
   (`jsd_raw`). Because released checkpoints normally apply the final RMSNorm
   before the LM head, a final-norm variant (`jsd_norm`) is recorded alongside;
-  the headline DTR uses the paper-literal raw projection and both are reported.
+  both are reported throughout. On the R1-distill baseline the raw
+  projection saturates (mean DTR ≈ 0.999); JSD uses natural logarithms
+  here, so the paper’s γ = 0.75 setting is degenerate (see REPORT.md).
 - **Compute:** all generation and metric computation ran on a remote MoLab
   notebook kernel (NVIDIA RTX PRO 6000 Blackwell, 96 GB). Nothing was compiled
   or executed on the author’s laptop beyond editing and version control.
@@ -75,5 +77,33 @@ per benchmark, the analogue of the paper’s Figure 2).
 
 ## Results
 
-Filled in from the recorded MoLab run; see `results/summary.json` for the
-machine-readable numbers behind every table in the accompanying report.
+All runs executed on MoLab (RTX PRO 6000 Blackwell, 96 GB). Full tables,
+figures, and claim-by-claim assessments are in [REPORT.md](REPORT.md);
+machine-readable numbers are in `results/baseline/summary.json` and
+`results/qwen/summary.json`.
+
+**Baseline** (R1-Distill-Qwen-7B, AIME 2024+2025, 480 samples, cap 4096;
+83–85% of traces truncated at the cap, sample accuracy 21.7% / 19.2%):
+
+- Think@n (prefix-50 DTR ranking, η = 50%) ties Cons@n overall
+  (31.7% vs 31.7%) at 49% of the token cost — the paper’s Table 2 pattern.
+- Final-norm DTR correlates positively with correctness pointwise on
+  both benchmarks (r = 0.31 / 0.10) but is not the strongest scorer
+  (self-certainty reaches 0.44 pointwise on AIME 2025); raw Eq. (1) DTR
+  saturates at ≈ 0.999 and token-length correlations (≈ −1 binned) are
+  truncation artifacts. Claim 1 is therefore only partially reproduced.
+- γ = 0.75 is degenerate under natural-log JSD (DTR ≡ 0), implying the
+  paper’s sweep uses log-base-2 JSD, which the paper does not state.
+
+**Cross-model child** (Qwen3-4B-Thinking-2507, first 10 problems per
+benchmark, 160 samples, cap 8192; branch
+`orx/qwen3-4b-thinking-model-swap`): all aggregation methods tie Cons@n
+per benchmark with Think@n at 50% cost; final-norm DTR is strongest on
+the AIME 2024 subset (pointwise r = 0.37) and negative on the AIME 2025
+subset (−0.14). Raw DTR does not saturate on Qwen3 (mean 0.75).
+
+**Scale child** (16 samples per problem, branch
+`orx/scale-to-16-samples-per-problem`): not completed — the MoLab
+sandbox terminated (HTTP 410) during the run, before its checkpoint
+could be retrieved. The within-pool n-sweep (n = 2/4/8) in
+`results/baseline/summary.json` is the available Appendix C evidence.
