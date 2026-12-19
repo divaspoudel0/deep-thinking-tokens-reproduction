@@ -79,8 +79,8 @@ per benchmark, the analogue of the paper’s Figure 2).
 
 All runs executed on MoLab (RTX PRO 6000 Blackwell, 96 GB). Full tables,
 figures, and claim-by-claim assessments are in [REPORT.md](REPORT.md);
-machine-readable numbers are in `results/baseline/summary.json` and
-`results/qwen/summary.json`.
+machine-readable numbers are in `results/baseline/summary.json`,
+`results/qwen/summary.json`, and `results/scale16/summary.json`.
 
 **Baseline** (R1-Distill-Qwen-7B, AIME 2024+2025, 480 samples, cap 4096;
 83–85% of traces truncated at the cap, sample accuracy 21.7% / 19.2%):
@@ -103,7 +103,11 @@ the AIME 2024 subset (pointwise r = 0.37) and negative on the AIME 2025
 subset (−0.14). Raw DTR does not saturate on Qwen3 (mean 0.75).
 
 **Scale child** (16 samples per problem, branch
-`orx/scale-to-16-samples-per-problem`): not completed — the MoLab
-sandbox terminated (HTTP 410) during the run, before its checkpoint
-could be retrieved. The within-pool n-sweep (n = 2/4/8) in
-`results/baseline/summary.json` is the available Appendix C evidence.
+`orx/scale-to-16-samples-per-problem`, completed in a second MoLab
+sandbox after the first terminated with HTTP 410, resuming from the
+baseline checkpoint): correlations are essentially unchanged from
+n = 8 (final-norm DTR binned r = 0.83 / 0.39, pointwise 0.32 / 0.08),
+but Think@n does not widen its advantage — Cons@n improves to 35.0%
+overall while Think@n-raw stays at 31.7%, reopening a −3.3-point gap
+at 49.4% of Cons@n cost. Machine-readable numbers:
+`results/scale16/summary.json`.

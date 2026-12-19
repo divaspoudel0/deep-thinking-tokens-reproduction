@@ -246,17 +246,26 @@ gains monotonically with n in this pool, but the Cons@n gap does not
 widen monotonically (Think−Cons gaps: −3.3, −6.7, 0.0 points); at n = 8
 it reaches parity.
 
-**Dedicated 16-sample child — not completed.** The scale child
-(`orx/scale-to-16-samples-per-problem`, snapshot 5bf3e17) was launched
-on MoLab resuming from the copied baseline pool (480 records, samples
-0–7) and generating only missing indices 8–15 with offset seeds. The
-MoLab sandbox then terminated (HTTP 410 “sandbox terminated”) before
-the run finished, and its partial checkpoint is inaccessible behind
-that terminated session, so no 16-sample numbers are reported here.
-Completing this node requires a new MoLab session (the resume logic
-would reuse the baseline checkpoint again; estimated ≈90 minutes).
-The within-pool n-sweep above (n = 2/4/8) is the available evidence
-for Appendix C.
+**Dedicated 16-sample child — completed after sandbox restart.** The
+scale child (`orx/scale-to-16-samples-per-problem`, snapshot 5bf3e17)
+resumed from the baseline pool (480 records, samples 0–7, restored
+from the GitHub `results/baseline/` checkpoint into a fresh MoLab
+sandbox after the first sandbox terminated with HTTP 410) and
+generated only missing indices 8–15 with offset seeds (960 records
+total; sample accuracy 20.8% / 19.8%, truncated 83.8% / 83.8%).
+
+Correlations are essentially unchanged by doubling the pool:
+final-norm DTR binned r 0.83 (AIME 2024) / 0.39 (AIME 2025) vs 0.85 /
+0.37 at n = 8, pointwise 0.32 / 0.08 vs 0.31 / 0.10; self-certainty
+pointwise 0.13 / 0.44 vs 0.14 / 0.44; token-count binned ≈ −1.00 on
+both (truncation artifact persists). Think@n does **not** widen its
+advantage at n = 16: Cons@n improves to 35.0% overall (AIME 2024
+43.3%, AIME 2025 26.7%) while Think@n-raw stays at 31.7% (40.0% /
+23.3%, identical to its n = 8 accuracies), reopening a −3.3-point gap
+at 49.4% of Cons@n cost (32.00k vs 63.21k tokens per problem). The
+paper’s Appendix C claim that the Think@n advantage widens with n is
+therefore not reproduced in this pool; the η = 50% operating point and
+the roughly-halved cost are reproduced at both pool sizes.
 
 ## Qualitative check — JSD heatmap
 
@@ -323,10 +332,17 @@ and negative on the other, in a regime where 76–95% of traces truncate.
   --output-dir results`) in the MoLab kernel on the committed snapshot,
   per the explicit MoLab compute instruction, rather than via
   `orx exp run` (which could only target local or Modal compute).
-- Data: `data/samples.jsonl` (480 records: full DTR γ×ρ grids per
-  distance variant, confidence metrics, answers, lengths, truncation
-  flags), `data/summary.json`, `data/heatmaps.json`. The same files are
-  committed under `results/baseline/` in the GitHub repository.
+- Child runtimes (MoLab wall time): Qwen3 child about 95 minutes for
+  160 samples at the 8192 cap; scale child about 110 minutes of new
+  generation-plus-metrics for samples 8–15 in a second MoLab sandbox
+  (the first sandbox terminated with HTTP 410 mid-run; the baseline
+  checkpoint was restored from GitHub `results/baseline/`).
+- Data: local `data/` holds `samples.jsonl` (480 records: full DTR γ×ρ
+  grids per distance variant, confidence metrics, answers, lengths,
+  truncation flags), `summary.json`, `heatmaps.json`, plus `qwen/` and
+  `scale16/` subfolders. The same files are committed under
+  `results/baseline/`, `results/qwen/`, and `results/scale16/` in the
+  GitHub repository.
 
 ## Limitations
 
